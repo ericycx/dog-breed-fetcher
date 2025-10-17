@@ -15,14 +15,27 @@ import java.util.*;
 public class CachingBreedFetcher implements BreedFetcher {
     // TODO Task 2: Complete this class
     private int callsMade = 0;
+    private BreedFetcher breedFetcher;
+    private Map<String,List<String>> cached;
+
     public CachingBreedFetcher(BreedFetcher fetcher) {
-
+        this.breedFetcher = fetcher;
+        this.cached = new HashMap<>();
     }
-
     @Override
     public List<String> getSubBreeds(String breed) {
-        // return statement included so that the starter code can compile and run.
-        return new ArrayList<>();
+        if (!cached.containsKey(breed)) {
+            try {
+                callsMade++;
+                List<String> breeds = breedFetcher.getSubBreeds(breed);
+                cached.put(breed, breeds);
+                return breeds;
+            } catch (BreedNotFoundException e) {
+                throw e;
+        }
+        }else  {
+            return cached.get(breed);
+        }
     }
 
     public int getCallsMade() {

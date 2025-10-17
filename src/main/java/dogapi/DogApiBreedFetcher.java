@@ -41,7 +41,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
                 final JSONArray breeds = responseBody.getJSONArray("message");
                 final List<String> subBreeds = new ArrayList<>();
                 for (int i = 0; i < breeds.length(); i++) {
-                    subBreeds.add(breeds.getString(i));;
+                    subBreeds.add(breeds.getString(i));
                 }
                 return subBreeds;
             } else {
